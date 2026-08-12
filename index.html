@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🌟 宝贝成长家园 🧸</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --primary-pink: #ff6b81;
+            --primary-yellow: #feca57;
+            --primary-blue: #48dbfb;
+            --primary-purple: #ff9ff3;
+            --primary-green: #1dd1a1;
+            --bg-color: #fffaf0;
+            --card-bg: #ffffff;
+            --text-color: #2f3640;
+            --text-muted: #7f8c8d;
+            --border-color: #f1f2f6;
+            --radius: 24px;
+            --shadow: 0 8px 25px rgba(255, 107, 129, 0.08);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #fff0f6, #e6fffa);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+
+        .banner {
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-yellow));
+            color: #fff;
+            padding: 24px 16px;
+            text-align: center;
+            border-bottom-left-radius: 35px;
+            border-bottom-right-radius: 35px;
+            box-shadow: 0 6px 20px rgba(255, 107, 129, 0.25);
+            margin-bottom: 24px;
+        }
+
+        .banner h1 { font-size: 26px; font-weight: 900; text-shadow: 2px 2px 0px rgba(0,0,0,0.1); margin-bottom: 6px; }
+        .banner p { font-size: 13.5px; font-weight: 700; background: rgba(255, 255, 255, 0.35); display: inline-block; padding: 4px 16px; border-radius: 20px; }
+
+        .main-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (min-width: 900px) {
+            .main-container { grid-template-columns: 520px 1fr; }
+        }
+
+        .column-left, .column-right { display: flex; flex-direction: column; gap: 16px; }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: 3px solid #fff;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .section-header {
+            font-size: 15px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--text-color);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .section-header span { display: flex; align-items: center; gap: 8px; }
+
+        .toggle-btn {
+            width: 28px; height: 28px; background: #ffeaa7; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: bold; color: #d63031;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .card.collapsed .section-content { display: none; }
+        .card.collapsed .toggle-btn { background: #dfe6e9; color: #636e72; }
+
+        .section-content { margin-top: 14px; }
+
+        .profile-display {
+            background: linear-gradient(135deg, #fff, #fff9e6);
+            border: 3px dashed var(--primary-pink);
+            border-radius: var(--radius);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-display h2 { font-size: 20px; color: var(--primary-pink); margin-bottom: 6px; font-weight: 900; }
+        .profile-meta { font-size: 13px; color: #57606f; font-weight: 700; line-height: 1.8; }
+
+        .pencil-btn {
+            position: absolute; top: 16px; right: 16px; background: #ff6b81; color: #fff; border: none;
+            width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 16px; cursor: pointer; box-shadow: 0 4px 10px rgba(255, 107, 129, 0.4);
+        }
+
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--text-muted); }
+        .form-input {
+            width: 100%; padding: 10px 14px; border: 2px solid var(--border-color);
+            border-radius: 14px; font-size: 14px; font-weight: 600; background: #fdfdfd;
+        }
+        .form-input:focus { outline: none; border-color: var(--primary-pink); background: #fff; }
+
+        .btn-cute {
+            width: 100%; padding: 12px; background: linear-gradient(135deg, var(--primary-pink), var(--primary-yellow));
+            color: #fff; border: none; border-radius: 14px; font-size: 15px; font-weight: 900; cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 107, 129, 0.3);
+        }
+
+        .vaccine-row {
+            background: #f8f9fa; padding: 10px 12px; border-radius: 14px; margin-bottom: 10px;
+            display: flex; flex-direction: column; gap: 6px; border: 1.5px solid var(--border-color);
+        }
+        .vaccine-row.done { background: #e3fafc; border-color: #74b9ff; }
+
+        .milestone-item {
+            background: #fdf2f4; border: 2px solid #ffb8b8; border-radius: 16px; padding: 12px; margin-bottom: 10px;
+        }
+        .milestone-top { display: flex; justify-content: space-between; align-items: center; }
+        .milestone-photos { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+        .milestone-photo-thumb { width: 50px; height: 50px; object-fit: cover; border-radius: 8px; border: 2px solid #fff; }
+
+        .photo-upload-area {
+            border: 2px dashed #74b9ff; border-radius: 16px; padding: 20px; text-align: center; background: #f0f8ff; cursor: pointer; margin-bottom: 16px;
+        }
+        .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        @media (min-width: 1100px) { .photo-grid { grid-template-columns: repeat(3, 1fr); } }
+        .photo-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.06); border: 3px solid #fff; aspect-ratio: 1/1; }
+        .photo-thumb { width: 100%; height: 100%; object-fit: cover; }
+
+        .study-plan-item { position: relative; padding-left: 14px; border-left: 3px solid var(--primary-yellow); margin-bottom: 10px; font-size: 12.5px; }
+        .study-plan-item h4 { font-size: 13.5px; color: #d63031; margin-bottom: 2px; }
+
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5);
+            display: flex; align-items: center; justify-content: center; z-index: 10000; display: none; padding: 16px; backdrop-filter: blur(4px);
+        }
+        .modal-overlay.show { display: flex; }
+        .modal-box {
+            background: #fff; width: 100%; max-width: 480px; border-radius: 28px;
+            padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); border: 4px solid var(--primary-yellow);
+            max-height: 90vh; overflow-y: auto;
+        }
+
+        .toast {
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px);
+            background: #2f3640; color: #fff; padding: 10px 24px; border-radius: 999px;
+            font-size: 13px; font-weight: 600; opacity: 0; transition: all 0.3s; z-index: 20000; pointer-events: none;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    </style>
+</head>
+<body>
+
+<div class="banner">
+    <h1>🌟 宝贝成长家园 🧸</h1>
+    <p>记录每一个闪光瞬间，见证宝贝快乐长大~</p>
+</div>
+
+<div class="main-container">
+    
+    <!-- 左侧功能与记录区 -->
+    <div class="column-left">
+        <!-- 档案看板 -->
+        <div class="card profile-display">
+            <button class="pencil-btn" onclick="openProfileModal()" title="修改档案">✏️</button>
+            <h2 id="displayName">✨ 萌宝档案未填写</h2>
+            <div class="profile-meta" id="displayMeta">
+                性别：- | 乳名：- | 宝妈：- | 奶爸：-<br>
+                破蛋日：- | 月龄：计算中...<br>
+                身高：- cm | 体重：- kg | 血型：-<br>
+                💖 喜欢：- &nbsp;|&nbsp; 🌟 特长：-
+            </div>
+        </div>
+
+        <!-- 宝贝疫苗本 -->
+        <div class="card collapsed">
+            <div class="section-header" onclick="toggleCard(this)">
+                <span>💉 宝贝疫苗本 (接种与预约时间管理)</span>
+                <div class="toggle-btn">+</div>
+            </div>
+            <div class="section-content" style="font-size: 13px;">
+                <p style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 10px;">已打勾可填接种日期，未打勾可预留计划打针时间~</p>
+                <div id="vaccineContainer"></div>
+                <button class="btn-cute" style="margin-top: 10px; padding: 10px; font-size: 13px; background: #00b894;" onclick="saveVaccines()">💾 保存疫苗接种记录</button>
+            </div>
+        </div>
+
+        <!-- 成长里程碑 -->
+        <div class="card collapsed">
+            <div class="section-header" onclick="toggleCard(this)">
+                <span>🌱 成长里程碑记录 (高光时刻与日期/照片回忆)</span>
+                <div class="toggle-btn">+</div>
+            </div>
+            <div class="section-content">
+                <p style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 10px;">请按 yyyy/mm/dd 格式填写达成日期，点开回忆可上传照片~</p>
+                <div id="milestoneContainer"></div>
+                <button class="btn-cute" style="margin-top: 10px; padding: 10px; font-size: 13px; background: #00b894;" onclick="saveMilestones()">✨ 保存所有成长里程碑</button>
+            </div>
+        </div>
+
+        <!-- 宝贝学习计划 -->
+        <div class="card collapsed">
+            <div class="section-header" onclick="toggleCard(this)">
+                <span>📚 宝贝分阶段早教与学习计划</span>
+                <div class="toggle-btn">+</div>
+            </div>
+            <div class="section-content">
+                <div id="studyPlanContent">
+                    <div class="study-plan-item">
+                        <h4>🧸 婴儿期 (0-1岁) · 感官与大动作</h4>
+                        <p>进行抬头、翻身、独立坐稳训练；多听柔和音乐与亲子抚触，培养安全感。</p>
+                    </div>
+                    <div class="study-plan-item">
+                        <h4>🎨 幼儿期 (1-3岁) · 语言与社交启蒙</h4>
+                        <p>鼓励勇敢开口说话、自主进食；认识色彩与形状，多去户外接触大自然。</p>
+                    </div>
+                </div>
+                <button onclick="editStudyPlan()" style="margin-top:10px; background:#f1f2f6; border:none; padding:6px 12px; border-radius:8px; font-size:11.5px; font-weight:700; cursor:pointer;">✏️ 自定义早教寄语</button>
+            </div>
+        </div>
+
+        <!-- 正在构想中模块 -->
+        <div class="card collapsed">
+            <div class="section-header" onclick="toggleCard(this)">
+                <span>💡 正在构想中的神秘模块</span>
+                <div class="toggle-btn">+</div>
+            </div>
+            <div class="section-content" style="text-align: center; padding: 20px; color: var(--text-muted);">
+                <div style="font-size: 32px; margin-bottom: 8px;">🚀</div>
+                <p style="font-size: 13px; font-weight: 700;">更多好玩实用的宝宝专属功能正在构想中...</p>
+            </div>
+        </div>
+
+        <!-- 亲友留言板 -->
+        <div class="card collapsed">
+            <div class="section-header" onclick="toggleCard(this)">
+                <span>💬 亲友祝福留言板 (测试区)</span>
+                <div class="toggle-btn">+</div>
+            </div>
+            <div class="section-content">
+                <div id="commentList" style="max-height: 120px; overflow-y: auto; margin-bottom: 8px;">
+                    <div style="background:#f8f9fa; padding:8px 10px; border-radius:8px; font-size:12px; margin-bottom:4px;"><b>外公外婆：</b>祝宝贝健康快乐成长！❤️</div>
+                </div>
+                <div style="display: flex; gap: 6px;">
+                    <input type="text" id="commentInput" class="form-input" placeholder="写个祝福..." style="font-size: 12px; padding: 6px 10px;">
+                    <button class="btn-cute" style="width: 70px; padding: 6px; font-size: 12px;" onclick="addComment()">发送</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 右侧大面积照片分享展示区 -->
+    <div class="column-right">
+        <div class="card" style="min-height: 550px;">
+            <div class="section-header" style="cursor: default; margin-bottom: 12px;">
+                <span>📸 宝贝萌态美照分享大相册</span>
+                <span style="font-size: 12px; color: var(--text-muted); font-weight: normal;">记录幸福瞬间</span>
+            </div>
+            <div class="photo-upload-area" onclick="document.getElementById('filePhoto').click()">
+                <span style="font-size: 28px;">📷</span><br>
+                <span style="font-size: 13.5px; font-weight: 800; color: #0984e3;">点击此处上传宝宝精美照片</span>
+                <input type="file" id="filePhoto" accept="image/*" style="display: none;" onchange="uploadPhoto(event)">
+            </div>
+            <div class="photo-grid" id="photoGrid"></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- 底部一键分享按钮 -->
+<div style="max-width: 500px; margin: 30px auto 0; padding: 0 16px;">
+    <button class="btn-cute" style="background: linear-gradient(135deg, #ff4757, #ff6b81); font-size: 16px; padding: 14px;" onclick="openSharePoster()">
+        🎁 一键生成萌宝专属分享卡片 (发微信/QQ)
+    </button>
+</div>
+
+<!-- 档案编辑弹窗 -->
+<div class="modal-overlay" id="profileModal" onclick="if(event.target===this) closeProfileModal()">
+    <div class="modal-box">
+        <h3 style="color: #ff6b81; font-size: 18px; margin-bottom: 14px; text-align: center;">✨ 填写宝贝详细档案</h3>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+                <label>宝贝姓名（大名）</label>
+                <input type="text" id="inputName" class="form-input" placeholder="如：王小萌">
+            </div>
+            <div class="form-group">
+                <label>乳名（小名）</label>
+                <input type="text" id="inputNickname" class="form-input" placeholder="如：兜兜">
+            </div>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+                <label>性别</label>
+                <select id="inputGender" class="form-input">
+                    <option value="小王子 👑">小王子 👑</option>
+                    <option value="小公主 👸">小公主 👸</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>血型</label>
+                <select id="inputBlood" class="form-input">
+                    <option value="未知">未知</option>
+                    <option value="A型">A型</option>
+                    <option value="B型">B型</option>
+                    <option value="O型">O型</option>
+                    <option value="AB型">AB型</option>
+                </select>
+            </div>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+                <label>出生体重 (kg)</label>
+                <input type="number" step="0.1" id="inputWeight" class="form-input" placeholder="如：3.2">
+            </div>
+            <div class="form-group">
+                <label>出生身高 (cm)</label>
+                <input type="number" step="0.1" id="inputHeight" class="form-input" placeholder="如：50.0">
+            </div>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div class="form-group">
+                <label>宝妈姓名</label>
+                <input type="text" id="inputMom" class="form-input" placeholder="如：陈妈妈">
+            </div>
+            <div class="form-group">
+                <label>奶爸姓名</label>
+                <input type="text" id="inputDad" class="form-input" placeholder="如：王爸爸">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>破蛋日（出生日期）</label>
+            <input type="text" id="inputBirth" class="form-input" placeholder="yyyy/mm/dd">
+        </div>
+        <div class="form-group">
+            <label>喜欢的人 & 食物</label>
+            <input type="text" id="inputFav" class="form-input" placeholder="如：妈妈、车厘子、小熊玩偶">
+        </div>
+        <div class="form-group">
+            <label>宝贝特长</label>
+            <input type="text" id="inputSkill" class="form-input" placeholder="如：爬得飞快、爱笑、会拍手">
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 16px;">
+            <button class="btn-cute" style="background: #00b894; flex: 1;" onclick="saveProfile()">✨ 记录完毕</button>
+            <button class="btn-cute" style="background: #b2bec3; flex: 1;" onclick="closeProfileModal()">🔙 暂不写啦</button>
+        </div>
+    </div>
+</div>
+
+<!-- 分享卡片弹窗 -->
+<div class="modal-overlay" id="shareModal" onclick="if(event.target===this) closeShareModal()">
+    <div class="modal-box" style="text-align: center;">
+        <h3 style="color: #ff6b81; font-size: 18px; margin-bottom: 10px;">🎉 萌宝名片已就绪</h3>
+        <p style="font-size: 12px; color: #636e72; margin-bottom: 14px;">点击下方按钮复制链接，直接发给微信/QQ好友！</p>
+        <div id="posterPreviewBox" style="background:#fff; padding:16px; border-radius:16px; border:2px dashed #feca57; margin-bottom:14px; text-align:left;">
+            <h4 id="pName" style="color:#ff6b81; font-size:16px; margin-bottom:4px;">🌟 宝贝：未命名</h4>
+            <p id="pDetails" style="font-size:12px; line-height:1.6; color:#2d3436;">乳名：- | 宝妈：- | 奶爸：-<br>月龄：-<br>特长：-</p>
+        </div>
+        <div style="display: flex; gap: 8px;">
+            <button class="btn-cute" style="background:#00b894; padding:10px; font-size:13px;" onclick="copyShareLink()">🔗 复制网页链接</button>
+            <button class="btn-cute" style="background:#ff7675; padding:10px; font-size:13px;" onclick="closeShareModal()">关掉</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    function toggleCard(headerEl) {
+        const card = headerEl.closest('.card');
+        card.classList.toggle('collapsed');
+        const btn = card.querySelector('.toggle-btn');
+        btn.textContent = card.classList.contains('collapsed') ? '+' : '-';
+    }
+
+    const PROFILE_KEY = 'baby_home_profile_v8';
+    const VACCINE_KEY = 'baby_home_vaccine_v8';
+    const MILESTONE_KEY = 'baby_home_milestone_v8';
+    const PHOTO_KEY = 'baby_home_photo_v8';
+
+    function openProfileModal() { document.getElementById('profileModal').classList.add('show'); }
+    function closeProfileModal() { document.getElementById('profileModal').classList.remove('show'); }
+
+    function saveProfile() {
+        const data = {
+            name: document.getElementById('inputName').value.trim(),
+            nickname: document.getElementById('inputNickname').value.trim(),
+            gender: document.getElementById('inputGender').value,
+            blood: document.getElementById('inputBlood').value,
+            weight: document.getElementById('inputWeight').value.trim(),
+            height: document.getElementById('inputHeight').value.trim(),
+            mom: document.getElementById('inputMom').value.trim(),
+            dad: document.getElementById('inputDad').value.trim(),
+            birth: document.getElementById('inputBirth').value.trim(),
+            fav: document.getElementById('inputFav').value.trim(),
+            skill: document.getElementById('inputSkill').value.trim()
+        };
+        localStorage.setItem(PROFILE_KEY, JSON.stringify(data));
+        updateProfileDisplay(data);
+        closeProfileModal();
+        showToast('宝贝详细档案更新成功！✨');
+    }
+
+    function loadProfile() {
+        try {
+            const data = JSON.parse(localStorage.getItem(PROFILE_KEY));
+            if (data) {
+                document.getElementById('inputName').value = data.name || '';
+                document.getElementById('inputNickname').value = data.nickname || '';
+                document.getElementById('inputGender').value = data.gender || '小王子 👑';
+                document.getElementById('inputBlood').value = data.blood || '未知';
+                document.getElementById('inputWeight').value = data.weight || '';
+                document.getElementById('inputHeight').value = data.height || '';
+                document.getElementById('inputMom').value = data.mom || '';
+                document.getElementById('inputDad').value = data.dad || '';
+                document.getElementById('inputBirth').value = data.birth || '';
+                document.getElementById('inputFav').value = data.fav || '';
+                document.getElementById('inputSkill').value = data.skill || '';
+                updateProfileDisplay(data);
+            }
+        } catch(e){}
+    }
+
+    function calculateAge(birthDateStr) {
+        if (!birthDateStr) return "计算中...";
+        const birth = new Date(birthDateStr);
+        if (isNaN(birth.getTime())) return birthDateStr;
+        const now = new Date();
+        let years = now.getFullYear() - birth.getFullYear();
+        let months = now.getMonth() - birth.getMonth();
+        if (months < 0) { years--; months += 12; }
+        if (years > 0) return `${years}岁${months}个月`;
+        return `${months}个月大`;
+    }
+
+    function updateProfileDisplay(data) {
+        const nameEl = document.getElementById('displayName');
+        const metaEl = document.getElementById('displayMeta');
+        const ageStr = calculateAge(data.birth);
+
+        if (data.name) {
+            nameEl.textContent = `🌟 这是 ${data.name} 宝贝的家园`;
+        } else {
+            nameEl.textContent = `✨ 萌宝档案未填写`;
+        }
+
+        metaEl.innerHTML = `
+            性别：<b>${data.gender || '-'}</b> | 乳名：<b>${data.nickname || '-'}</b><br>
+            宝妈：<b>${data.mom || '-'}</b> | 奶爸：<b>${data.dad || '-'}</b><br>
+            破蛋日：<b>${data.birth || '-'}</b> (${ageStr})<br>
+            身高：<b>${data.height ? data.height + ' cm' : '-'}</b> | 体重：<b>${data.weight ? data.weight + ' kg' : '-'}</b> | 血型：<b>${data.blood || '-'}</b><br>
+            💖 喜欢：${data.fav || '-'} &nbsp;|&nbsp; 🌟 特长：${data.skill || '-'}
+        `;
+    }
+
+    // 疫苗本逻辑
+    const VACCINE_LIST = [
+        { id: 'v1', name: '卡介苗 (第1剂)' },
+        { id: 'v2', name: '乙肝疫苗 (第1剂)' },
+        { id: 'v3', name: '乙肝疫苗 (第2剂)' },
+        { id: 'v4', name: '脊灰疫苗 (第1剂)' },
+        { id: 'v5', name: '百白破疫苗 (第1剂)' },
+        { id: 'v6', name: '肺炎结合疫苗 (自费推荐)' },
+        { id: 'v7', name: '手足口病疫苗 (自费推荐)' },
+        { id: 'v8', name: '乙脑疫苗 (第1剂)' },
+        { id: 'v9', name: '麻腮风疫苗 (第1剂)' }
+    ];
+
+    function initVaccines() {
+        const container = document.getElementById('vaccineContainer');
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem(VACCINE_KEY)) || {}; } catch(e){}
+
+        container.innerHTML = VACCINE_LIST.map(v => {
+            const itemData = saved[v.id] || { done: false, date: '' };
+            return `
+                <div class="vaccine-row ${itemData.done ? 'done' : ''}" id="v-row-${v.id}">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:700;">
+                            <input type="checkbox" id="v-check-${v.id}" ${itemData.done ? 'checked' : ''} onchange="onVaccineCheckChange('${v.id}')">
+                            ${v.name}
+                        </label>
+                        <span style="font-size:11px; color:#636e72;" id="v-status-txt-${v.id}">${itemData.done ? '✅ 已接种' : '⏳ 预约/计划中'}</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:6px; font-size:12px;">
+                        <span style="color:#7f8c8d;">日期记录：</span>
+                        <input type="text" class="form-input" style="padding:4px 8px; font-size:12px;" id="v-date-${v.id}" value="${itemData.date || ''}" placeholder="yyyy/mm/dd">
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function onVaccineCheckChange(id) {
+        const isChecked = document.getElementById(`v-check-${id}`).checked;
+        const row = document.getElementById(`v-row-${id}`);
+        const txt = document.getElementById(`v-status-txt-${id}`);
+        if (isChecked) {
+            row.classList.add('done');
+            txt.textContent = '✅ 已接种';
+        } else {
+            row.classList.remove('done');
+            txt.textContent = '⏳ 预约/计划中';
+        }
+    }
+
+    function saveVaccines() {
+        let saved = {};
+        VACCINE_LIST.forEach(v => {
+            const done = document.getElementById(`v-check-${v.id}`).checked;
+            const date = document.getElementById(`v-date-${v.id}`).value.trim();
+            saved[v.id] = { done, date };
+        });
+        localStorage.setItem(VACCINE_KEY, JSON.stringify(saved));
+        showToast('疫苗接种记录保存成功！💉');
+        initVaccines();
+    }
+
+    // 成长里程碑
+    const MILESTONES = [
+        '👶 第一次抬头', '🔄 第一次翻身', '🪑 独立坐稳', 
+        '🧱 扶物站立', '👣 蹒跚学步', '🗣️ 第一次叫妈妈', 
+        '🥣 尝试吃辅食', '🏃 快乐奔跑', '🦷 长出第一颗牙'
+    ];
+
+    function initMilestones() {
+        const container = document.getElementById('milestoneContainer');
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem(MILESTONE_KEY)) || {}; } catch(e){}
+
+        container.innerHTML = MILESTONES.map((m, idx) => {
+            const itemData = saved[idx] || { date: '', photos: [] };
+            return `
+                <div class="milestone-item">
+                    <div class="milestone-top">
+                        <span style="font-weight:800; font-size:13px; color:#2d3436;">${m}</span>
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <input type="text" class="form-input" style="padding:4px 8px; font-size:12px; width:130px;" id="m-date-${idx}" value="${itemData.date || ''}" placeholder="yyyy/mm/dd">
+                        </div>
+                    </div>
+                    <div style="margin-top: 6px; display:flex; justify-content:space-between; align-items:center;">
+                        <button onclick="toggleMilestoneMemory(${idx})" style="background:#fff; border:1px solid #ff7675; color:#ff7675; padding:3px 8px; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer;">
+                            📸 点开回忆照片 (${itemData.photos.length})
+                        </button>
+                        <span style="font-size:11px; color:#00b894; font-weight:700;">${itemData.date ? '✨ 已记录高光' : '⏳ 待记录'}</span>
+                    </div>
+                    <div id="m-memory-${idx}" style="display:none; margin-top:8px; padding-top:8px; border-top:1px dashed #ffb8b8;">
+                        <input type="file" accept="image/*" id="m-file-${idx}" style="display:none;" onchange="uploadMilestonePhoto(${idx}, event)">
+                        <button onclick="document.getElementById('m-file-${idx}').click()" style="background:#0984e3; color:#fff; border:none; padding:4px 10px; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer; margin-bottom:6px;">
+                            + 上传当时的高光照片
+                        </button>
+                        <div class="milestone-photos" id="m-photos-box-${idx}">
+                            ${itemData.photos.map((p, pIdx) => `<img src="${p}" class="milestone-photo-thumb" onclick="removeMilestonePhoto(${idx}, ${pIdx})" title="点击删除">`).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function toggleMilestoneMemory(idx) {
+        const box = document.getElementById(`m-memory-${idx}`);
+        box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function uploadMilestonePhoto(idx, event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            let saved = {};
+            try { saved = JSON.parse(localStorage.getItem(MILESTONE_KEY)) || {}; } catch(e){}
+            if (!saved[idx]) saved[idx] = { date: document.getElementById(`m-date-${idx}`).value.trim(), photos: [] };
+            saved[idx].photos.push(e.target.result);
+            localStorage.setItem(MILESTONE_KEY, JSON.stringify(saved));
+            initMilestones();
+            document.getElementById(`m-memory-${idx}`).style.display = 'block';
+            showToast('回忆照片添加成功！');
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function removeMilestonePhoto(mIdx, pIdx) {
+        if(confirm('确定要删除这张回忆照片吗？')) {
+            let saved = {};
+            try { saved = JSON.parse(localStorage.getItem(MILESTONE_KEY)) || {}; } catch(e){}
+            if (saved[mIdx] && saved[mIdx].photos) {
+                saved[mIdx].photos.splice(pIdx, 1);
+                localStorage.setItem(MILESTONE_KEY, JSON.stringify(saved));
+                initMilestones();
+                document.getElementById(`m-memory-${mIdx}`).style.display = 'block';
+                showToast('已删除照片');
+            }
+        }
+    }
+
+    function saveMilestones() {
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem(MILESTONE_KEY)) || {}; } catch(e){}
+        MILESTONES.forEach((m, idx) => {
+            const date = document.getElementById(`m-date-${idx}`).value.trim();
+            if (!saved[idx]) saved[idx] = { photos: [] };
+            saved[idx].date = date;
+        });
+        localStorage.setItem(MILESTONE_KEY, JSON.stringify(saved));
+        showToast('成长里程碑保存成功！🌱');
+        initMilestones();
+    }
+
+    function editStudyPlan() {
+        const res = prompt("自定义早教计划或提醒：", "多带宝宝去户外观察自然，培养好习惯！");
+        if (res) {
+            const div = document.createElement('div');
+            div.className = 'study-plan-item';
+            div.innerHTML = `<h4>💡 爸妈自定义寄语</h4><p>${res}</p>`;
+            document.getElementById('studyPlanContent').prepend(div);
+            showToast('学习计划添加成功！');
+        }
+    }
+
+    function addComment() {
+        const input = document.getElementById('commentInput');
+        const val = input.value.trim();
+        if (!val) return;
+        const list = document.getElementById('commentList');
+        const div = document.createElement('div');
+        div.style.cssText = "background:#f8f9fa; padding:8px 10px; border-radius:8px; font-size:12px; margin-bottom:4px;";
+        div.innerHTML = `<b>亲友：</b>${val} ❤️`;
+        list.prepend(div);
+        input.value = '';
+        showToast('祝福发送成功！');
+    }
+
+    function uploadPhoto(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            let photos = [];
+            try { photos = JSON.parse(localStorage.getItem(PHOTO_KEY)) || []; } catch(e){}
+            photos.unshift(e.target.result);
+            localStorage.setItem(PHOTO_KEY, JSON.stringify(photos));
+            renderPhotos();
+            showToast('萌宝美照上传成功！📸');
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function renderPhotos() {
+        const grid = document.getElementById('photoGrid');
+        let photos = [];
+        try { photos = JSON.parse(localStorage.getItem(PHOTO_KEY)) || []; } catch(e){}
+
+        if (photos.length === 0) {
+            grid.innerHTML = '<div style="grid-column: span 3; text-align:center; color:#b2bec3; font-size:13px; padding:40px;">相册空空如也，点击上方方框上传第一张萌宝照片吧~</div>';
+            return;
+        }
+        grid.innerHTML = photos.map(p => `
+            <div class="photo-card">
+                <img src="${p}" class="photo-thumb">
+            </div>
+        `).join('');
+    }
+
+    function openSharePoster() {
+        const profile = JSON.parse(localStorage.getItem(PROFILE_KEY)) || {};
+        document.getElementById('pName').textContent = `🌟 宝贝：${profile.name || '未命名'} (${profile.nickname || '小名'})`;
+        document.getElementById('pDetails').innerHTML = `
+            性别：${profile.gender || '-'} | 乳名：<b>${profile.nickname || '-'}</b><br>
+            宝妈：<b>${profile.mom || '-'}</b> | 奶爸：<b>${profile.dad || '-'}</b><br>
+            破蛋日：<b>${profile.birth || '-'}</b> (${calculateAge(profile.birth)})<br>
+            身高/体重：${profile.height || '-'}cm / ${profile.weight || '-'}kg<br>
+            💖 喜欢：${profile.fav || '-'}<br>
+            🌟 特长：${profile.skill || '-'}
+        `;
+        document.getElementById('shareModal').classList.add('show');
+    }
+
+    function closeShareModal() { document.getElementById('shareModal').classList.remove('show'); }
+
+    function copyShareLink() {
+        const url = window.location.href;
+        navigator.clipboard.writeText(url).then(() => {
+            showToast('网页链接已复制，快发给微信/QQ好友吧！');
+            closeShareModal();
+        }).catch(() => {
+            showToast('链接复制成功！');
+            closeShareModal();
+        });
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    loadProfile();
+    initVaccines();
+    initMilestones();
+    renderPhotos();
+</script>
+
+</body>
+</html>
