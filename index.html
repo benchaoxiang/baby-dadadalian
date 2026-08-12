@@ -31,18 +31,42 @@
         }
 
         .banner {
-            background: linear-gradient(135deg, var(--primary-pink), var(--primary-yellow));
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
             color: #fff;
-            padding: 24px 16px;
+            padding: 36px 16px;
             text-align: center;
-            border-bottom-left-radius: 35px;
-            border-bottom-right-radius: 35px;
-            box-shadow: 0 6px 20px rgba(255, 107, 129, 0.25);
+            border-bottom-left-radius: 45px;
+            border-bottom-right-radius: 45px;
+            box-shadow: 0 10px 30px rgba(255, 107, 129, 0.3);
             margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
         }
-
-        .banner h1 { font-size: 26px; font-weight: 900; text-shadow: 2px 2px 0px rgba(0,0,0,0.1); margin-bottom: 6px; }
-        .banner p { font-size: 13.5px; font-weight: 700; background: rgba(255, 255, 255, 0.35); display: inline-block; padding: 4px 16px; border-radius: 20px; }
+        .banner::before {
+            content: "🎈 🧸 🦄 🌟 🍭 🎠";
+            position: absolute;
+            top: 8px; left: 0; width: 100%;
+            font-size: 16px;
+            opacity: 0.35;
+            letter-spacing: 12px;
+        }
+        .banner h1 { 
+            font-size: 34px; 
+            font-weight: 900; 
+            text-shadow: 3px 3px 0px rgba(0,0,0,0.12); 
+            margin-bottom: 8px; 
+            letter-spacing: 1px;
+        }
+        .banner p { 
+            font-size: 15px; 
+            font-weight: 800; 
+            background: rgba(255, 255, 255, 0.4); 
+            display: inline-block; 
+            padding: 6px 20px; 
+            border-radius: 20px; 
+            color: #d63031;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
 
         .main-container {
             max-width: 1300px;
@@ -102,15 +126,29 @@
             padding: 20px;
             position: relative;
             overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 110px;
+            gap: 16px;
+            align-items: center;
         }
 
-        .profile-display h2 { font-size: 20px; color: var(--primary-pink); margin-bottom: 6px; font-weight: 900; }
-        .profile-meta { font-size: 13px; color: #57606f; font-weight: 700; line-height: 1.8; }
+        .profile-info-box { display: flex; flex-direction: column; gap: 4px; }
+        .profile-display h2 { font-size: 20px; color: var(--primary-pink); font-weight: 900; margin-bottom: 2px; }
+        .profile-meta { font-size: 12.5px; color: #57606f; font-weight: 700; line-height: 1.7; }
+
+        .profile-avatar-container {
+            width: 105px; height: 105px; border-radius: 50%; border: 4px solid #fff;
+            box-shadow: 0 6px 16px rgba(255, 107, 129, 0.2); background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            overflow: hidden; display: flex; align-items: center; justify-content: center; position: relative;
+            justify-self: center; cursor: pointer;
+        }
+        .profile-avatar-img { width: 100%; height: 100%; object-fit: cover; }
+        .profile-avatar-placeholder { text-align: center; color: #d63031; font-size: 11px; font-weight: 800; line-height: 1.2; }
 
         .pencil-btn {
-            position: absolute; top: 16px; right: 16px; background: #ff6b81; color: #fff; border: none;
-            width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            font-size: 16px; cursor: pointer; box-shadow: 0 4px 10px rgba(255, 107, 129, 0.4);
+            position: absolute; top: 14px; right: 14px; background: #ff6b81; color: #fff; border: none;
+            width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 15px; cursor: pointer; box-shadow: 0 4px 10px rgba(255, 107, 129, 0.4); z-index: 5;
         }
 
         .form-group { margin-bottom: 12px; }
@@ -120,6 +158,24 @@
             border-radius: 14px; font-size: 14px; font-weight: 600; background: #fdfdfd;
         }
         .form-input:focus { outline: none; border-color: var(--primary-pink); background: #fff; }
+
+        .date-input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .date-input-wrapper input {
+            padding-right: 40px;
+        }
+        .date-picker-trigger {
+            position: absolute;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 4px;
+        }
 
         .btn-cute {
             width: 100%; padding: 12px; background: linear-gradient(135deg, var(--primary-pink), var(--primary-yellow));
@@ -162,6 +218,27 @@
             max-height: 90vh; overflow-y: auto;
         }
 
+        /* 升级版可爱日历弹窗样式 */
+        .cal-popup {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4);
+            display: none; align-items: center; justify-content: center; z-index: 30000; backdrop-filter: blur(2px);
+        }
+        .cal-popup.show { display: flex; }
+        .cal-box {
+            background: #fff; width: 340px; border-radius: 22px; padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15); border: 3px solid var(--primary-pink);
+        }
+        .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-weight: 900; color: #ff6b81; font-size: 15px; }
+        .cal-header-group { display: flex; align-items: center; gap: 4px; }
+        .cal-header button { background: #ffeaa7; border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-weight: bold; color: #d63031; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+        .cal-header button:hover { background: #fab1a0; }
+        
+        .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 12px; color: #b2bec3; font-weight: bold; margin-bottom: 8px; }
+        .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+        .cal-day { padding: 8px 0; font-size: 13px; font-weight: 700; border-radius: 8px; cursor: pointer; background: #f8f9fa; color: #2d3436; }
+        .cal-day:hover { background: #ff7675; color: #fff; }
+        .cal-day.empty { background: transparent; cursor: default; }
+
         .toast {
             position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px);
             background: #2f3640; color: #fff; padding: 10px 24px; border-radius: 999px;
@@ -184,12 +261,20 @@
         <!-- 档案看板 -->
         <div class="card profile-display">
             <button class="pencil-btn" onclick="openProfileModal()" title="修改档案">✏️</button>
-            <h2 id="displayName">✨ 萌宝档案未填写</h2>
-            <div class="profile-meta" id="displayMeta">
-                性别：- | 乳名：- | 宝妈：- | 奶爸：-<br>
-                破蛋日：- | 月龄：计算中...<br>
-                身高：- cm | 体重：- kg | 血型：-<br>
-                💖 喜欢：- &nbsp;|&nbsp; 🌟 特长：-
+            <div class="profile-info-box">
+                <h2 id="displayName">✨ 萌宝档案未填写</h2>
+                <div class="profile-meta" id="displayMeta">
+                    性别：- | 乳名：-<br>
+                    宝妈：- | 奶爸：-<br>
+                    破蛋日：- (计算中...)<br>
+                    身高：- cm | 体重：- kg | 血型：-<br>
+                    💖 喜欢：- &nbsp;|&nbsp; 🌟 特长：-
+                </div>
+            </div>
+            <div class="profile-avatar-container" onclick="openProfileModal()" title="点击修改头像">
+                <div id="avatarDisplayArea" class="profile-avatar-placeholder">
+                    <span>🧸<br>上传大头照</span>
+                </div>
             </div>
         </div>
 
@@ -213,7 +298,7 @@
                 <div class="toggle-btn">+</div>
             </div>
             <div class="section-content">
-                <p style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 10px;">请按 yyyy/mm/dd 格式填写达成日期，点开回忆可上传照片~</p>
+                <p style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 10px;">格式为 YYYY年MM月DD日，点开回忆可上传照片~</p>
                 <div id="milestoneContainer"></div>
                 <button class="btn-cute" style="margin-top: 10px; padding: 10px; font-size: 13px; background: #00b894;" onclick="saveMilestones()">✨ 保存所有成长里程碑</button>
             </div>
@@ -299,6 +384,21 @@
 <div class="modal-overlay" id="profileModal" onclick="if(event.target===this) closeProfileModal()">
     <div class="modal-box">
         <h3 style="color: #ff6b81; font-size: 18px; margin-bottom: 14px; text-align: center;">✨ 填写宝贝详细档案</h3>
+        
+        <!-- 头像上传区域 -->
+        <div class="form-group" style="text-align: center; margin-bottom: 16px;">
+            <label style="margin-bottom: 6px;">宝贝大头萌照</label>
+            <div style="display: inline-flex; flex-direction: column; align-items: center; gap: 8px;">
+                <div style="width: 75px; height: 75px; border-radius: 50%; border: 3px dashed var(--primary-pink); overflow: hidden; display: flex; align-items: center; justify-content: center; background: #fffaf0; cursor: pointer;" onclick="document.getElementById('inputAvatarFile').click()">
+                    <img id="modalAvatarPreview" src="" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                    <span id="modalAvatarPlaceholder" style="font-size: 22px;">📷</span>
+                </div>
+                <input type="file" id="inputAvatarFile" accept="image/*" style="display: none;" onchange="previewAvatar(event)">
+                <input type="hidden" id="inputAvatarBase64">
+                <button type="button" onclick="document.getElementById('inputAvatarFile').click()" style="background: #f1f2f6; border: none; padding: 4px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; color: #0984e3;">更换头像</button>
+            </div>
+        </div>
+
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px;">
             <div class="form-group">
                 <label>宝贝姓名（大名）</label>
@@ -350,7 +450,10 @@
         </div>
         <div class="form-group">
             <label>破蛋日（出生日期）</label>
-            <input type="text" id="inputBirth" class="form-input" placeholder="yyyy/mm/dd">
+            <div class="date-input-wrapper">
+                <input type="text" id="inputBirth" class="form-input" placeholder="YYYY年MM月DD日">
+                <button type="button" class="date-picker-trigger" onclick="openCalendar(document.getElementById('inputBirth'))" title="选择日期">📅</button>
+            </div>
         </div>
         <div class="form-group">
             <label>喜欢的人 & 食物</label>
@@ -364,6 +467,27 @@
             <button class="btn-cute" style="background: #00b894; flex: 1;" onclick="saveProfile()">✨ 记录完毕</button>
             <button class="btn-cute" style="background: #b2bec3; flex: 1;" onclick="closeProfileModal()">🔙 暂不写啦</button>
         </div>
+    </div>
+</div>
+
+<!-- 全功能可爱日历弹窗（支持跨年/跨月快速翻页） -->
+<div class="cal-popup" id="globalCalendarPopup" onclick="if(event.target===this) closeCalendar()">
+    <div class="cal-box">
+        <div class="cal-header">
+            <div class="cal-header-group">
+                <button onclick="changeYear(-1)" title="上一年">&lt;&lt;</button>
+                <button onclick="changeMonth(-1)" title="上一月">&lt;</button>
+            </div>
+            <span id="calTitle">2026年 8月</span>
+            <div class="cal-header-group">
+                <button onclick="changeMonth(1)" title="下一月">&gt;</button>
+                <button onclick="changeYear(1)" title="下一年">&gt;&gt;</button>
+            </div>
+        </div>
+        <div class="cal-weekdays">
+            <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+        </div>
+        <div class="cal-days" id="calDaysGrid"></div>
     </div>
 </div>
 
@@ -393,15 +517,129 @@
         btn.textContent = card.classList.contains('collapsed') ? '+' : '-';
     }
 
-    const PROFILE_KEY = 'baby_home_profile_v8';
-    const VACCINE_KEY = 'baby_home_vaccine_v8';
-    const MILESTONE_KEY = 'baby_home_milestone_v8';
-    const PHOTO_KEY = 'baby_home_photo_v8';
+    const PROFILE_KEY = 'baby_home_profile_v14';
+    const VACCINE_KEY = 'baby_home_vaccine_v14';
+    const MILESTONE_KEY = 'baby_home_milestone_v14';
+    const PHOTO_KEY = 'baby_home_photo_v14';
 
+    // 日期校验函数：严格校验 YYYY年MM月DD日 格式及真实性
+    function validateAndFormatDate(val) {
+        if (!val) return '';
+        val = val.trim();
+        const regex = /^(\d{4})年(0?[1-9]|1[0-2])月(0?[1-9]|[12]\d|3[01])日$/;
+        const match = val.match(regex);
+        if (!match) return null;
+
+        const y = parseInt(match[1]);
+        const m = parseInt(match[2]);
+        const d = parseInt(match[3]);
+
+        const testDate = new Date(y, m - 1, d);
+        if (testDate.getFullYear() !== y || testDate.getMonth() !== m - 1 || testDate.getDate() !== d) {
+            return null;
+        }
+
+        const mStr = String(m).padStart(2, '0');
+        const dStr = String(d).padStart(2, '0');
+        return `${y}年${mStr}月${dStr}日`;
+    }
+
+    // ----------------- 升级版自定义日历核心逻辑 -----------------
+    let activeDateInput = null;
+    let currentCalYear = new Date().getFullYear();
+    let currentCalMonth = new Date().getMonth(); // 0-11
+
+    function openCalendar(inputElement) {
+        activeDateInput = inputElement;
+        const val = inputElement.value;
+        const match = val.match(/^(\d{4})年(\d{1,2})月(\d{1,2})日$/);
+        if (match) {
+            currentCalYear = parseInt(match[1]);
+            currentCalMonth = parseInt(match[2]) - 1;
+        } else {
+            currentCalYear = new Date().getFullYear();
+            currentCalMonth = new Date().getMonth();
+        }
+        renderCalendarGrid();
+        document.getElementById('globalCalendarPopup').classList.add('show');
+    }
+
+    function closeCalendar() {
+        document.getElementById('globalCalendarPopup').classList.remove('show');
+        activeDateInput = null;
+    }
+
+    function changeMonth(direction) {
+        currentCalMonth += direction;
+        if (currentCalMonth > 11) { currentCalMonth = 0; currentCalYear++; }
+        else if (currentCalMonth < 0) { currentCalMonth = 11; currentCalYear--; }
+        renderCalendarGrid();
+    }
+
+    function changeYear(direction) {
+        currentCalYear += direction;
+        renderCalendarGrid();
+    }
+
+    function renderCalendarGrid() {
+        document.getElementById('calTitle').textContent = `${currentCalYear}年 ${currentCalMonth + 1}月`;
+        const grid = document.getElementById('calDaysGrid');
+        grid.innerHTML = '';
+
+        const firstDayIndex = new Date(currentCalYear, currentCalMonth, 1).getDay();
+        const totalDays = new Date(currentCalYear, currentCalMonth + 1, 0).getDate();
+
+        for (let i = 0; i < firstDayIndex; i++) {
+            const emptyDiv = document.createElement('div');
+            emptyDiv.className = 'cal-day empty';
+            grid.appendChild(emptyDiv);
+        }
+
+        for (let day = 1; day <= totalDays; day++) {
+            const dayDiv = document.createElement('div');
+            dayDiv.className = 'cal-day';
+            dayDiv.textContent = day;
+            const mStr = String(currentCalMonth + 1).padStart(2, '0');
+            const dStr = String(day).padStart(2, '0');
+            const dateStr = `${currentCalYear}年${mStr}月${dStr}日`;
+            dayDiv.onclick = function() {
+                if (activeDateInput) {
+                    activeDateInput.value = dateStr;
+                }
+                closeCalendar();
+            };
+            grid.appendChild(dayDiv);
+        }
+    }
+
+    // ----------------- 档案与数据逻辑 -----------------
     function openProfileModal() { document.getElementById('profileModal').classList.add('show'); }
     function closeProfileModal() { document.getElementById('profileModal').classList.remove('show'); }
 
+    function previewAvatar(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('inputAvatarBase64').value = e.target.result;
+            document.getElementById('modalAvatarPreview').src = e.target.result;
+            document.getElementById('modalAvatarPreview').style.display = 'block';
+            document.getElementById('modalAvatarPlaceholder').style.display = 'none';
+        };
+        reader.readAsDataURL(file);
+    }
+
     function saveProfile() {
+        const rawBirth = document.getElementById('inputBirth').value;
+        let formattedBirth = '';
+        if (rawBirth.trim() !== '') {
+            formattedBirth = validateAndFormatDate(rawBirth);
+            if (!formattedBirth) {
+                showToast('❌ 出生日期格式错误，请使用 YYYY年MM月DD日 或点日历选择！');
+                return;
+            }
+        }
+
         const data = {
             name: document.getElementById('inputName').value.trim(),
             nickname: document.getElementById('inputNickname').value.trim(),
@@ -411,14 +649,15 @@
             height: document.getElementById('inputHeight').value.trim(),
             mom: document.getElementById('inputMom').value.trim(),
             dad: document.getElementById('inputDad').value.trim(),
-            birth: document.getElementById('inputBirth').value.trim(),
+            birth: formattedBirth,
             fav: document.getElementById('inputFav').value.trim(),
-            skill: document.getElementById('inputSkill').value.trim()
+            skill: document.getElementById('inputSkill').value.trim(),
+            avatar: document.getElementById('inputAvatarBase64').value.trim()
         };
         localStorage.setItem(PROFILE_KEY, JSON.stringify(data));
         updateProfileDisplay(data);
         closeProfileModal();
-        showToast('宝贝详细档案更新成功！✨');
+        showToast('宝贝详细档案与头像更新成功！✨');
     }
 
     function loadProfile() {
@@ -436,6 +675,12 @@
                 document.getElementById('inputBirth').value = data.birth || '';
                 document.getElementById('inputFav').value = data.fav || '';
                 document.getElementById('inputSkill').value = data.skill || '';
+                if (data.avatar) {
+                    document.getElementById('inputAvatarBase64').value = data.avatar;
+                    document.getElementById('modalAvatarPreview').src = data.avatar;
+                    document.getElementById('modalAvatarPreview').style.display = 'block';
+                    document.getElementById('modalAvatarPlaceholder').style.display = 'none';
+                }
                 updateProfileDisplay(data);
             }
         } catch(e){}
@@ -443,8 +688,9 @@
 
     function calculateAge(birthDateStr) {
         if (!birthDateStr) return "计算中...";
-        const birth = new Date(birthDateStr);
-        if (isNaN(birth.getTime())) return birthDateStr;
+        const match = birthDateStr.match(/^(\d{4})年(\d{1,2})月(\d{1,2})日$/);
+        if (!match) return birthDateStr;
+        const birth = new Date(parseInt(match[1]), parseInt(match[2]) - 1, parseInt(match[3]));
         const now = new Date();
         let years = now.getFullYear() - birth.getFullYear();
         let months = now.getMonth() - birth.getMonth();
@@ -456,10 +702,11 @@
     function updateProfileDisplay(data) {
         const nameEl = document.getElementById('displayName');
         const metaEl = document.getElementById('displayMeta');
+        const avatarArea = document.getElementById('avatarDisplayArea');
         const ageStr = calculateAge(data.birth);
 
         if (data.name) {
-            nameEl.textContent = `🌟 这是 ${data.name} 宝贝的家园`;
+            nameEl.textContent = `🌟 ${data.name} 的家园`;
         } else {
             nameEl.textContent = `✨ 萌宝档案未填写`;
         }
@@ -468,9 +715,16 @@
             性别：<b>${data.gender || '-'}</b> | 乳名：<b>${data.nickname || '-'}</b><br>
             宝妈：<b>${data.mom || '-'}</b> | 奶爸：<b>${data.dad || '-'}</b><br>
             破蛋日：<b>${data.birth || '-'}</b> (${ageStr})<br>
-            身高：<b>${data.height ? data.height + ' cm' : '-'}</b> | 体重：<b>${data.weight ? data.weight + ' kg' : '-'}</b> | 血型：<b>${data.blood || '-'}</b><br>
-            💖 喜欢：${data.fav || '-'} &nbsp;|&nbsp; 🌟 特长：${data.skill || '-'}
+            身高：<b>${data.height ? data.height + ' cm' : '-'}</b> | 体重：<b>${data.weight ? data.weight + ' kg' : '-'}</b><br>
+            💖 喜欢：${data.fav || '-'}<br>
+            🌟 特长：${data.skill || '-'}
         `;
+
+        if (data.avatar) {
+            avatarArea.innerHTML = `<img src="${data.avatar}" class="profile-avatar-img">`;
+        } else {
+            avatarArea.innerHTML = `<span class="profile-avatar-placeholder">🧸<br>上传大头照</span>`;
+        }
     }
 
     // 疫苗本逻辑
@@ -504,7 +758,10 @@
                     </div>
                     <div style="display:flex; align-items:center; gap:6px; font-size:12px;">
                         <span style="color:#7f8c8d;">日期记录：</span>
-                        <input type="text" class="form-input" style="padding:4px 8px; font-size:12px;" id="v-date-${v.id}" value="${itemData.date || ''}" placeholder="yyyy/mm/dd">
+                        <div class="date-input-wrapper" style="flex:1;">
+                            <input type="text" class="form-input" style="padding:4px 8px; font-size:12px;" id="v-date-${v.id}" value="${itemData.date || ''}" placeholder="YYYY年MM月DD日">
+                            <button type="button" class="date-picker-trigger" onclick="openCalendar(document.getElementById('v-date-${v.id}'))" title="选择日期">📅</button>
+                        </div>
                     </div>
                 </div>
             `;
@@ -526,11 +783,21 @@
 
     function saveVaccines() {
         let saved = {};
+        let hasError = false;
         VACCINE_LIST.forEach(v => {
             const done = document.getElementById(`v-check-${v.id}`).checked;
-            const date = document.getElementById(`v-date-${v.id}`).value.trim();
+            const rawDate = document.getElementById(`v-date-${v.id}`).value.trim();
+            let date = '';
+            if (rawDate !== '') {
+                date = validateAndFormatDate(rawDate);
+                if (!date) hasError = true;
+            }
             saved[v.id] = { done, date };
         });
+        if (hasError) {
+            showToast('❌ 部分疫苗日期格式不正确，请使用 YYYY年MM月DD日！');
+            return;
+        }
         localStorage.setItem(VACCINE_KEY, JSON.stringify(saved));
         showToast('疫苗接种记录保存成功！💉');
         initVaccines();
@@ -554,8 +821,11 @@
                 <div class="milestone-item">
                     <div class="milestone-top">
                         <span style="font-weight:800; font-size:13px; color:#2d3436;">${m}</span>
-                        <div style="display:flex; align-items:center; gap:6px;">
-                            <input type="text" class="form-input" style="padding:4px 8px; font-size:12px; width:130px;" id="m-date-${idx}" value="${itemData.date || ''}" placeholder="yyyy/mm/dd">
+                        <div style="display:flex; align-items:center; gap:6px; width: 170px;">
+                            <div class="date-input-wrapper" style="width: 100%;">
+                                <input type="text" class="form-input" style="padding:4px 8px; font-size:12px;" id="m-date-${idx}" value="${itemData.date || ''}" placeholder="YYYY年MM月DD日">
+                                <button type="button" class="date-picker-trigger" onclick="openCalendar(document.getElementById('m-date-${idx}'))" title="选择日期">📅</button>
+                            </div>
                         </div>
                     </div>
                     <div style="margin-top: 6px; display:flex; justify-content:space-between; align-items:center;">
@@ -617,11 +887,21 @@
     function saveMilestones() {
         let saved = {};
         try { saved = JSON.parse(localStorage.getItem(MILESTONE_KEY)) || {}; } catch(e){}
+        let hasError = false;
         MILESTONES.forEach((m, idx) => {
-            const date = document.getElementById(`m-date-${idx}`).value.trim();
+            const rawDate = document.getElementById(`m-date-${idx}`).value.trim();
+            let date = '';
+            if (rawDate !== '') {
+                date = validateAndFormatDate(rawDate);
+                if (!date) hasError = true;
+            }
             if (!saved[idx]) saved[idx] = { photos: [] };
             saved[idx].date = date;
         });
+        if (hasError) {
+            showToast('❌ 部分里程碑日期格式不正确，请使用 YYYY年MM月DD日！');
+            return;
+        }
         localStorage.setItem(MILESTONE_KEY, JSON.stringify(saved));
         showToast('成长里程碑保存成功！🌱');
         initMilestones();
